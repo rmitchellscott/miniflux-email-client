@@ -46,6 +46,11 @@ func main() {
 		return
 	}
 
+	if entries.Total == 0 {
+		log.Printf("no unread entries found, nothing to send")
+		return
+	}
+
 	log.Printf("sending email")
 	err = mailer.Send(sendTo, &minifluxConfig.CategoryName, entries)
 

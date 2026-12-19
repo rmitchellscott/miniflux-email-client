@@ -63,10 +63,6 @@ func (c *Client) GetUnreadEntries(limit int) (*miniflux.EntryResultSet, error) {
 		return nil, err
 	}
 
-	if entries.Total == 0 {
-		return nil, errors.New("no unread entries found")
-	}
-
 	return entries, nil
 }
 
